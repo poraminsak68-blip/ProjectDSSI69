@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สมัครจิตอาสา</title>
+
+<style>
+body{
+    margin:0;
+    font-family: "Segoe UI", sans-serif;
+    background:#f4f6fb;
+}
+
+/* ===== Header ===== */
+header{
+    background:#1e3a8a;
+    color:white;
+    padding:15px 60px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:relative;
+}
+
+.header-left a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:white;
+}
+
+.header-left img{
+    width:130px;
+}
+
+.header-text .th{font-size:14px;}
+.header-text .en{font-size:16px;font-weight:bold;}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    bottom:-5px;
+    left:0;
+    width:0;
+    height:2px;
+    background:white;
+    transition:0.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* ===== Menu Button ===== */
+.menu{
+    font-size:26px;
+    cursor:pointer;
+    z-index:1001;
+}
+
+/* ===== Dropdown Sidebar ===== */
+.sidebar{
+    position:absolute;
+    top:70px;
+    right:60px;
+    width:220px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    z-index:1000;
+    animation:fadeDown 0.2s ease;
+}
+
+.sidebar a{
+    padding:14px 18px;
+    text-decoration:none;
+    color:#1e3a8a;
+    border-bottom:1px solid #eee;
+    font-weight:500;
+}
+
+.sidebar a:hover{
+    background:#f2f6ff;
+}
+
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== Banner ===== */
+.banner{
+    background:linear-gradient(135deg,#f4c430,#f7d865);
+    text-align:center;
+    padding:70px 20px;
+}
+
+.banner h1{
+    margin:0;
+    font-size:34px;
+}
+
+.banner p{
+    margin:12px 0 25px;
+    font-size:17px;
+}
+
+.banner button{
+    padding:12px 32px;
+    border:none;
+    background:white;
+    border-radius:8px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.banner button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== Content Section ===== */
+.section-title{
+    width:85%;
+    margin:50px auto 20px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.container{
+    width:85%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    padding-bottom:70px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    margin-top:0;
+    border-bottom:2px solid #eee;
+    padding-bottom:8px;
+}
+
+.card ul{
+    padding-left:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-left">
+        <a href="index.html">
+            <img src="logo.png">
+            <div class="header-text">
+                <div class="th">คณะวิทยาศาสตร์</div>
+                <div class="en">Faculty of Science</div>
+            </div>
+        </a>
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">รับสมัครนักศึกษาจิตอาสา</a>
+        <a href="register.html">สมัครจิตอาสา</a>
+        <a href="list.html">รายชื่อผู้สมัคร</a>
+        <a href="upload.html">อัปโหลดไฟล์</a>
+    </div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+</header>
+
+<div class="sidebar" id="sidebar">
+    <a href="index.html">หน้าแรก</a>
+    <a href="register.html">สมัครจิตอาสา</a>
+    <a href="list.html">รายชื่อผู้สมัคร</a>
+    <a href="upload.html">อัปโหลดไฟล์</a>
+</div>
+
+<section class="banner">
+    <h1>เปิดรับสมัครนักศึกษาจิตอาสา</h1>
+    <p>ร่วมเป็นส่วนหนึ่งของกิจกรรมจิตอาสา</p>
+    <button onclick="window.location.href='register.html'">สมัครเลย</button>
+</section>
+
+<h2 class="section-title">ข่าวสารและรายละเอียดกิจกรรมจิตอาสา</h2>
+
+<div class="container">
+    <div class="card">
+        <h3>รายละเอียดกิจกรรม</h3>
+        <ul>
+            <li>วันที่จัดกิจกรรม: 30 พฤศจิกายน 2569</li>
+            <li>เวลา: 08.00 - 17.00 น.</li>
+            <li>สถานที่: อาคารเรียนพระพิศาล</li>
+            <li>จำนวนที่รับสมัคร: 50 คน</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>ข้อควรรู้ก่อนสมัคร</h3>
+        <ul>
+            <li>แต่งกายสุภาพ</li>
+            <li>มาตรงเวลา</li>
+            <li>ปฏิบัติตามกฎระเบียบ</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>สิ่งที่ผู้สมัครจะได้รับ</h3>
+        <ul>
+            <li>ชั่วโมงกิจกรรมจิตอาสา</li>
+            <li>ประสบการณ์ทำงานเป็นทีม</li>
+            <li>หนังสือรับรองการเข้าร่วม</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>ช่องทางการติดต่อ</h3>
+        <ul>
+            <li>โทร: 045-353-226</li>
+            <li>Email: sdnubu@ubu.ac.th</li>
+            <li>มหาวิทยาลัยอุบลราชธานี</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+function toggleMenu(){
+    const sidebar = document.getElementById("sidebar");
+    sidebar.style.display =
+        sidebar.style.display === "flex" ? "none" : "flex";
+}
+
+window.addEventListener("click", function(e){
+    const sidebar = document.getElementById("sidebar");
+    const menu = document.querySelector(".menu");
+    if(!sidebar.contains(e.target) && !menu.contains(e.target)){
+        sidebar.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>

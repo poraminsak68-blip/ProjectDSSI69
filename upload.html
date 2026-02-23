@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>อัปโหลดไฟล์</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:linear-gradient(135deg,#f2f2f2,#e6ecff);
+}
+
+/* ===== Header ===== */
+header{
+    background:#1e3a8a;
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:white;
+}
+
+.logo img{
+    width:140px;
+}
+
+.logo-text .th{ font-size:14px; }
+.logo-text .en{ font-size:16px; font-weight:bold; }
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-right:25px;
+    font-size:16px;
+}
+
+.nav-links a:hover{
+    text-decoration:underline;
+}
+
+.menu{
+    font-size:24px;
+    cursor:pointer;
+}
+
+/* ===== Modern Sidebar ===== */
+.sidebar{
+    position:absolute;
+    top:80px;
+    right:40px;
+    width:230px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    display:none;
+    overflow:hidden;
+    z-index:1000;
+}
+
+.sidebar a{
+    display:block;
+    padding:14px 18px;
+    text-decoration:none;
+    color:#1e3a8a;
+    font-weight:500;
+    border-bottom:1px solid #eee;
+}
+
+.sidebar a:last-child{
+    border-bottom:none;
+}
+
+.sidebar a:hover{
+    background:#f2f6ff;
+}
+
+/* ===== Title ===== */
+.page-title{
+    text-align:center;
+    padding:50px 10px 30px;
+}
+
+.page-title h1{
+    margin:0;
+    font-size:34px;
+    color:#1e3a8a;
+}
+
+.page-title p{
+    margin-top:10px;
+    font-size:18px;
+    color:#555;
+}
+
+/* ===== Upload Section ===== */
+.upload-section{
+    padding:40px 20px 80px;
+    text-align:center;
+}
+
+.upload-box{
+    background:white;
+    width:80%;
+    max-width:600px;
+    height:250px;
+    margin:0 auto;
+    border-radius:15px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.upload-box:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+}
+
+.upload-icon{
+    font-size:70px;
+    margin-bottom:10px;
+}
+
+.upload-box p{
+    font-size:20px;
+    margin:0;
+    color:#1e3a8a;
+}
+
+input[type="file"]{
+    display:none;
+}
+
+.upload-btn{
+    margin-top:30px;
+    padding:12px 40px;
+    border:none;
+    background:#1e3a8a;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.upload-btn:hover{
+    background:#162d6b;
+}
+
+/* ===== Footer ===== */
+footer{
+    background:#f0f0f0;
+    padding:40px 10%;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    font-size:14px;
+}
+
+footer div{
+    width:30%;
+    min-width:200px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div style="display:flex; align-items:center; gap:40px;">
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.png" alt="logo">
+                <div class="logo-text">
+                    <div class="th">คณะวิทยาศาสตร์</div>
+                    <div class="en">Faculty of Science</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">หน้าแรก</a>
+            <a href="register.html">สมัครจิตอาสา</a>
+            <a href="list.html">รายชื่อผู้สมัคร</a>
+            <a href="upload.html">อัปโหลดไฟล์</a>
+        </div>
+    </div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+</header>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+    <a href="index.html">หน้าแรก</a>
+    <a href="register.html">สมัครจิตอาสา</a>
+    <a href="list.html">รายชื่อผู้สมัคร</a>
+    <a href="upload.html">อัปโหลดไฟล์</a>
+</div>
+
+<div class="page-title">
+    <h1>อัปโหลดไฟล์</h1>
+    <p>อัปโหลดไฟล์ของคุณได้ที่นี่</p>
+</div>
+
+<div class="upload-section">
+    <form id="uploadForm">
+        <label for="fileInput" class="upload-box">
+            <div class="upload-icon">☁</div>
+            <p>เลือกไฟล์</p>
+        </label>
+
+        <input type="file" id="fileInput" required>
+
+        <br>
+        <button class="upload-btn" type="submit">อัปโหลด</button>
+    </form>
+</div>
+
+<footer>
+    <div>
+        <strong>งานพัฒนานักศึกษาคณะวิทยาศาสตร์</strong><br>
+        มหาวิทยาลัยอุบลราชธานี<br>
+        85 ต.เมืองศรีไค อ.วารินชำราบ<br>
+        จ.อุบลราชธานี 34190
+    </div>
+
+    <div>
+        <strong>ติดต่อเรา</strong><br>
+        Email : ubu@ubu.ac.th<br>
+        โทร 045-353-000
+    </div>
+    
+    <div>
+        <strong>ข่าวสาร</strong><br>
+        Facebook
+    </div>
+</footer>
+
+<script>
+function toggleMenu(){
+    const sidebar = document.getElementById("sidebar");
+    sidebar.style.display =
+        sidebar.style.display === "block" ? "none" : "block";
+}
+
+document.getElementById("uploadForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("อัปโหลดสำเร็จ 🎉");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>รายชื่อผู้สมัคร</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:linear-gradient(135deg,#f2f2f2,#e6ecff);
+}
+
+/* ===== Header ===== */
+header{
+    background:#1e3a8a;
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:white;
+}
+
+.logo img{
+    width:140px;
+}
+
+.logo-text .th{ font-size:14px; }
+.logo-text .en{ font-size:16px; font-weight:bold; }
+
+.menu{
+    font-size:24px;
+    cursor:pointer;
+}
+
+/* ===== Sidebar ===== */
+.sidebar{
+    position:absolute;
+    top:80px;
+    right:40px;
+    width:230px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    display:none;
+    overflow:hidden;
+}
+
+.sidebar a{
+    display:block;
+    padding:14px 18px;
+    text-decoration:none;
+    color:#1e3a8a;
+    font-weight:500;
+    border-bottom:1px solid #eee;
+}
+
+.sidebar a:last-child{
+    border-bottom:none;
+}
+
+.sidebar a:hover{
+    background:#f2f6ff;
+}
+
+/* ===== Container ===== */
+.container{
+    width:85%;
+    margin:50px auto;
+}
+
+.container h2{
+    color:#1e3a8a;
+    margin-bottom:20px;
+}
+
+/* ===== Buttons ===== */
+.top-buttons{
+    margin-bottom:20px;
+}
+
+button{
+    padding:8px 16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-right:10px;
+    font-size:14px;
+}
+
+.add-btn{
+    background:#1e3a8a;
+    color:white;
+}
+
+.add-btn:hover{
+    background:#162d6b;
+}
+
+.clear-btn{
+    background:#444;
+    color:white;
+}
+
+.clear-btn:hover{
+    background:#222;
+}
+
+.delete-btn{
+    background:#c0392b;
+    color:white;
+}
+
+.delete-btn:hover{
+    background:#a93226;
+}
+
+.back-btn{
+    background:#1e3a8a;
+    color:white;
+    margin-top:25px;
+}
+
+/* ===== Table ===== */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+th{
+    background:#1e3a8a;
+    color:white;
+    padding:12px;
+    text-align:left;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+}
+
+tr:hover{
+    background:#f9f9ff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <a href="index.html">
+            <img src="logo.png" alt="logo">
+            <div class="logo-text">
+                <div class="th">คณะวิทยาศาสตร์</div>
+                <div class="en">Faculty of Science</div>
+            </div>
+        </a>
+    </div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+</header>
+
+<div class="sidebar" id="sidebar">
+    <a href="index.html">หน้าแรก</a>
+    <a href="register.html">สมัครจิตอาสา</a>
+    <a href="list.html">รายชื่อผู้สมัคร</a>
+    <a href="upload.html">อัปโหลดไฟล์</a>
+</div>
+
+<div class="container">
+    <h2>รายชื่อผู้สมัครจิตอาสา</h2>
+
+    <div class="top-buttons">
+        <button class="add-btn" onclick="addRow()">+ เพิ่มข้อมูล</button>
+        <button class="clear-btn" onclick="clearAll()">ลบทั้งหมด</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ชื่อ-นามสกุล</th>
+                <th>รหัสนักศึกษา</th>
+                <th>คณะ</th>
+                <th>เบอร์โทร</th>
+                <th>จัดการ</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+
+    <button class="back-btn" onclick="window.location.href='index.html'">
+        กลับหน้าแรก
+    </button>
+</div>
+
+<script>
+function toggleMenu(){
+    const sidebar = document.getElementById("sidebar");
+    sidebar.style.display =
+        sidebar.style.display === "block" ? "none" : "block";
+}
+
+document.addEventListener("DOMContentLoaded", loadData);
+
+function loadData(){
+    const students = JSON.parse(localStorage.getItem("students")) || [];
+    const tableBody = document.getElementById("tableBody");
+    tableBody.innerHTML = "";
+
+    students.forEach((student, index) => {
+        const row = tableBody.insertRow();
+
+        row.insertCell(0).innerText = student.name;
+        row.insertCell(1).innerText = student.studentId;
+        row.insertCell(2).innerText = student.faculty;
+        row.insertCell(3).innerText = student.phone;
+
+        row.insertCell(4).innerHTML =
+            `<button class="delete-btn" onclick="deleteRow(${index})">ลบ</button>`;
+    });
+}
+
+function addRow(){
+    let name = prompt("กรอกชื่อ-นามสกุล:");
+    let studentId = prompt("กรอกรหัสนักศึกษา:");
+    let faculty = prompt("กรอกคณะ:");
+    let phone = prompt("กรอกเบอร์โทร:");
+
+    if(name && studentId && faculty && phone){
+        let students = JSON.parse(localStorage.getItem("students")) || [];
+        students.push({name, studentId, faculty, phone});
+        localStorage.setItem("students", JSON.stringify(students));
+        loadData();
+    }
+}
+
+function deleteRow(index){
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+    students.splice(index,1);
+    localStorage.setItem("students", JSON.stringify(students));
+    loadData();
+}
+
+function clearAll(){
+    if(confirm("คุณต้องการลบข้อมูลทั้งหมดใช่หรือไม่?")){
+        localStorage.removeItem("students");
+        loadData();
+    }
+}
+</script>
+
+</body>
+</html>
